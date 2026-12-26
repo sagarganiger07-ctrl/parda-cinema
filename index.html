@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Parda Cinema: choose your seat from inside the hall</title>
+  <meta name="description" content="Walk into the hall, see the screen from any seat, then book it. A 3D cinema booking demo.">
+  <meta name="theme-color" content="#07060b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b3122a' d='M3 4h26v24h-6c0-9-3-15-7-15s-7 6-7 15H3z'/%3E%3C/svg%3E">
+</head>
+<body data-view="overview">
+  <a class="skip" href="#ticket">Skip to booking</a>
+
+  <main id="hall" class="hall">
+    <canvas id="view" tabindex="0" aria-label="3D view of the hall. Left and right arrows turn, up and down arrows walk, plus and minus move closer or back. In a seat, arrows move to the next free seat. The flat seat map offers the same seats."></canvas>
+    <div id="tags" class="tags" aria-hidden="true"></div>
+    <div id="tip" class="tip" role="status" hidden></div>
+  </main>
+
+  <header class="top">
+    <p class="mark"><b>Parda</b><span lang="hi">परदा</span></p>
+    <button id="mine" class="plain" hidden>My tickets</button>
+  </header>
+
+  <section class="now" aria-label="Now showing">
+    <h1 id="title"></h1>
+    <p id="line" class="line"></p>
+    <ul id="facts" class="facts"></ul>
+    <div id="films" class="films" role="group" aria-label="Films"></div>
+  </section>
+
+  <nav class="views" aria-label="Camera">
+    <div id="views" class="seg"></div>
+    <button id="free" class="plain" aria-pressed="false">Free seats</button>
+    <button id="lights" class="plain" aria-pressed="true">House lights</button>
+  </nav>
+
+  <div class="dock">
+    <div id="pad" class="pad" role="group" aria-label="Walk">
+      <button data-dir="f"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+      <button data-dir="l"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button data-dir="b"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+      <button data-dir="r"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span id="padname">Walk</span>
+    </div>
+    <section id="card" class="card" aria-label="This seat" hidden>
+      <div id="peek" class="peek"><span>Live view from this seat</span></div>
+      <div class="info">
+        <p class="who"><b id="cseat"></b><em id="cstate"></em></p>
+        <p id="cfacts" class="cfacts"></p>
+        <div class="acts"><button id="cpick" class="ink"></button><button id="csit" class="line-btn"></button><button id="cup" class="line-btn">Stand up</button></div>
+      </div>
+    </section>
+  </div>
+
+  <aside id="ticket" class="ticket" aria-label="Your booking">
+    <button id="grip" class="grip" aria-expanded="false" aria-controls="body"><b id="gripnow"></b><span>Change</span></button>
+    <div id="body" class="body">
+      <fieldset><legend>Hall</legend><div id="halls" class="halls"></div></fieldset>
+      <fieldset><legend>Day</legend><div id="days" class="days"></div></fieldset>
+      <fieldset><legend>Time</legend><div id="times" class="times"></div></fieldset>
+      <fieldset><legend>Seats</legend><div id="classes" class="classes"></div>
+        <div class="quick">
+          <div class="count"><button id="less" aria-label="One seat fewer">−</button><output id="n">2</output><button id="more" aria-label="One seat more">+</button></div>
+          <button id="best" class="ink"></button>
+        </div>
+        <button id="map" class="link">Open flat seat map</button>
+      </fieldset>
+    </div>
+    <div class="stub">
+      <div id="chosen" class="chosen"></div>
+      <div class="pay"><p id="total" class="total"></p><button id="book" class="ink big" disabled>Choose seats</button></div>
+    </div>
+  </aside>
+
+  <dialog id="mapbox" class="mapbox" aria-labelledby="maptitle">
+    <header><h2 id="maptitle">Seat map</h2><button class="plain dark" data-close>Done</button></header>
+    <p class="key"><i class="k-free"></i>Free<i class="k-you"></i>Yours<i class="k-taken"></i>Taken</p>
+    <div id="mapgrid" class="mapgrid"></div>
+  </dialog>
+
+  <dialog id="checkout" class="slip" aria-labelledby="cotitle">
+    <form id="coform" method="dialog" novalidate>
+      <h2 id="cotitle">Confirm your booking</h2>
+      <dl id="cosum"></dl>
+      <label for="who">Name on the ticket</label>
+      <input id="who" autocomplete="name" maxlength="40" aria-describedby="whoerr">
+      <p id="whoerr" class="err" role="alert"></p>
+      <p class="note">This is a demo cinema. No payment is taken and nothing is sent anywhere.</p>
+      <div class="row"><button type="button" class="link" data-close>Back to seats</button><button type="submit" class="ink big" id="confirm"></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="done" class="done" aria-labelledby="donetitle">
+    <h2 id="donetitle"></h2>
+    <div id="passes" class="passes"></div>
+    <div class="row"><button class="plain" data-close>Back to the hall</button><button id="save" class="ink paper">Save ticket image</button></div>
+  </dialog>
+
+  <div id="curtain" class="curtain"><i></i><i></i><p id="loading" role="status">Opening the hall</p></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"name":"parda-cinema","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"vite --port 5183","build":"vite build","preview":"vite preview --port 5184","test":"node --test tests/"},"dependencies":{"@fontsource-variable/anek-latin":"^6.0.0","@fontsource/anek-devanagari":"^6.0.0","qrcode-generator":"^2.0.4","three":"^0.188.0"},"devDependencies":{"vite":"^8.4.6"}}
